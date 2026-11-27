@@ -57,7 +57,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
 .center .cap { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; }
 .center .sum { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; font-variant-numeric: tabular-nums; }
-.center .sub { color: var(--muted); font-size: .85rem; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.center .sub { color: var(--accent); font-size: 1.05rem; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; max-width: 150px; line-height: 1.2; }
+.center .sub.hint { color: var(--muted); font-size: .8rem; font-weight: 500; }
 .center .sub.over { color: var(--warn); font-weight: 700; }
 
 .legend { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
@@ -127,7 +128,7 @@ textarea { min-height: 110px; font-family: ui-monospace, Consolas, monospace; fo
     <ul class="legend" id="legend"></ul>
     <p class="empty" id="emptymsg" hidden>In diesem Monat gibt es noch keine Ausgaben.</p>
     <div class="budgetset">
-      <label for="budgetinput">Monatsbudget (optional)</label>
+      <label for="budgetinput">Monatsbudget</label>
       <input id="budgetinput" type="text" inputmode="decimal" placeholder="z. B. 30" style="max-width:120px">
       <button class="secondary" id="budgetsave" type="button">Speichern</button>
     </div>
@@ -291,8 +292,8 @@ textarea { min-height: 110px; font-family: ui-monospace, Consolas, monospace; fo
     if (state.budget > 0) {
       var over = sum > state.budget;
       sub.className = "sub" + (over ? " over" : "");
-      sub.textContent = over ? money(sum - state.budget) + " über Budget" : "noch " + money(state.budget - sum) + " übrig";
-    } else { sub.className = "sub"; sub.textContent = ""; }
+      sub.textContent = over ? money(sum - state.budget) + " über Budget" : money(state.budget - sum) + " übrig";
+    } else { sub.className = "sub hint"; sub.textContent = "Monatsbudget unten festlegen"; }
 
     var totals = {};
     items.forEach(function (e) { totals[e.cat] = (totals[e.cat] || 0) + e.cents; });
