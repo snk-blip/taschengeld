@@ -41,7 +41,7 @@ body {
 }
 main { max-width: 520px; margin: 0 auto; padding: 16px 16px 56px; display: flex; flex-direction: column; gap: 16px; }
 h1, h2 { font-family: var(--font-display); margin: 0; letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; }
-h1 { font-size: 1rem; color: var(--accent); }
+h1 { font-size: 1rem; color: var(--accent); text-align: center; }
 h2 { font-size: .85rem; color: var(--accent); }
 .card { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 0 0 1px rgba(168,85,247,.06), 0 8px 24px rgba(0,0,0,.35); }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -190,7 +190,7 @@ textarea { min-height: 110px; font-family: ui-monospace, Consolas, monospace; fo
 <script>
 (function () {
   var KEY = "taschengeld-v1";
-  var DEFAULT_CATS = ["Süßigkeiten", "Eis", "Schulsachen", "Eintritt", "Essen unterwegs", "Kleidung", "Handy und Spiele", "Sonstiges"];
+  var DEFAULT_CATS = ["Automat gefüttert", "Döner & Co.", "Eintritt", "Schulsachen", "Süßigkeiten", "Sonstiges"];
   var COLORS = ["#22d3ee", "#a855f7", "#f472b6", "#4ade80", "#facc15", "#fb923c", "#60a5fa", "#f87171", "#2dd4bf", "#c084fc", "#a3e635", "#e879f9"];
   var state = { entries: [], cats: DEFAULT_CATS.slice(), budget: 0 };
   var storageOk = true;
